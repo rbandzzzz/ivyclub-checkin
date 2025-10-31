@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivy Club Check-In</title>
+<style>
+  body {
+    background-color: #fafafa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    background: #fff;
+    margin-bottom: 10px;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    border: 1px solid #ddd;
+    transition: background 0.2s;
+  }
+  li.checked {
+    background-color: #d9fdd3;
+    color: #555;
+    text-decoration: line-through;
+  }
+  input[type="checkbox"] {
+    transform: scale(1.5);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Ivy Club Guest Check-In</h1>
+<input type="text" id="searchBox" placeholder="Search guest name...">
+
+<ul id="guestList">
+  <!-- Guest names -->
+</ul>
+
+<script>
+  const names = [
+    "Emma Hinton","Belinda Frost","America Solis","Hana Manning","Rey Suarez","Ariella Huang",
+    "Lorenzo Mcmahon","Konner Dudley","Ryder Morrison","Ally Payne","Martha Morton","Yareli Shelton",
+    "Raquel Pennington","Madison Vance","Boston Bradley","Karma Barnett","Luciana Foley","Janiyah Gordon",
+    "Gael Bullock","Veronica Rios","Savion Manning","Kaitlynn Harrison","Paola Holden","Rhett Parsons",
+    "Ada Ochoa","Kaley Kaiser","Jaxon Rosario","Angie Lynch","Jovanni Liu","Akira Blackwell","Claudia Sanders",
+    "Jayvion Figueroa","Reece Williams","Rayan Garner","Sergio Burns","Regina Zhang","Sterling Lopez",
+    "Luca Gutierrez","River Mcpherson","Raphael Brewer","Tatiana Lee","Eliezer Schmitt","Kaden Jefferson",
+    "America Spence","Nylah Vasquez","Jaylah Hunt","Marquise Mendez","Amir Sexton","Ross Li","Kendall Rocha",
+    "Eugene Montoya","Holly Ryan","Anya Howe","Nataly Holden","Carlee Boone","Jean Schmitt","Rachel Rowe",
+    "Rachel Vasquez","Ethan Welch","Emilia Lozano","Nathan Dickson","Skye Conner","Ryleigh Hurst",
+    "Keira Brandt","Miya Hinton","Tyson Miranda","Emma Parks","Genesis Morton","Felicity Ewing","Isiah Hale",
+    "Karlie Dodson","Amy Schneider","Alena Mahoney","Nyasia Woodward","Kaley Rasmussen","Brayden Davenport",
+    "Heath Hernandez","Marissa Robbins","Jimmy Costa","Baron Cooke","Kaden Olson","Ignacio Garrett",
+    "Camden Castro","Layton Molina","Antony Padilla","Aubrey Mckay","Pamela Livingston","Xavier Cruz",
+    "Laurel Solis","Marvin Holden","Luis Page","Areli Hancock","Marvin Davenport","Giovanny Hayes",
+    "Macy Andersen","Connor Walker","Amari Bridges","Jeremy Armstrong","Celia Lloyd","Emmanuel Rogers",
+    "Mauricio Conley","Leroy Chandler","Darion Conrad","Arianna Huynh","Danna Davies","Jon Mccoy",
+    "Dayanara Hoover","Erika Farmer","Cristofer Riley","Carla Peck","Deja Trujillo","Hana Gonzales",
+    "Rafael Lara","Alexander Mullins","Aubree Mueller","Makayla Mcguire","Camila Gill","Trevon Jacobs",
+    "Wendy Dodson","Lindsey Williamson","Trevor Christian","Jacey Jarvis","Rishi Dyer","Madeleine Ferrell",
+    "Alice Solomon","Anastasia Mosley","Braylen Brown","Piper Gallegos","Jazlynn Hanna","Aliana Spears",
+    "Mayra Zuniga","Stephanie Weber","Tate Lowe","Kira Beck","Abram Rowe","Ezequiel Kent","Ernesto Potts",
+    "Jensen Mckee","Mathias Tanner","Maximillian Stone","Shelby Foster","Braxton Huynh","Jan Mercado",
+    "Juliet Frazier","Phoebe Mosley","Amaris Huerta","Kael Coleman","Conner Michael","Isabella Larsen",
+    "Kaden Lambert","Eugene Golden","Damon Lucas","Titus Ritter","Sidney Nicholson","Raegan Robinson",
+    "Muhammad Steele","Raphael Pruitt","Martha Williams","Justus Fields","Rishi Hamilton","Kamden Suarez",
+    "Ean Bray","Makenzie Alvarez","Jamir Delacruz","Mckenna Rose","Hayden Clay","Asia Shaffer",
+    "Katelyn Thornton","Luca Dillon","Conrad Parker","Iyana Owen","Royce Schwartz","Yandel Tran",
+    "Rodolfo Taylor","Justice Sutton","Francis Wiggins","Caitlin Herman","Mireya Lyons","Houston Dillon",
+    "Allan Hanson","Heath Duke","Bruce Blankenship","Natasha Wagner","German Wolfe","Ariana Manning",
+    "Jay Cobb","Braiden Ramos","Aryana Sutton","Olive Vaughan","Annabel Henry","Hadassah Mendez",
+    "Tatiana Turner","Lily Bruce","Rex Carroll","Abdullah Mayer","Carina Malone","Guillermo Bell",
+    "Alessandro Romero","Aaden Holder","Krista Ray","Rodney Reid","Brooklynn Stafford","Kaya Velasquez",
+    "Alanna Patterson","Marquis Pitts","Everett Turner","Aydan Faulkner","Jaylee Mathews","Krish Cordova",
+    "Henry Mason","Nancy Mcdaniel","Gracelyn Fuentes","Frances Ortiz","Brice Winters","Charlize Montgomery",
+    "Tomas Sims","Martha Davies","Kadence Frederick","Kinley Jennings","Cooper Jacobs","Summer Campbell",
+    "Dahlia Berg","Matthew Hughes","Caleb Gamble","Royce Shaffer","Arely Barron","Belinda Moore",
+    "Sloane Calderon","Benjamin Michael","Trey Wiley","Briley Mcconnell","Corey Hunter","Aniyah Munoz",
+    "Carlee Leach","Nadia Dennis","Darrell Kaiser","Perla Dickerson","Andres Franklin","Cordell Camacho",
+    "Casey Long","Kristen Beck","Alexandra Shannon","Aron Vincent","Mina Thornton","Sterling James",
+    "Regan Landry","Derick Hensley","Jesse Maddox","Aldo Knight","Camille Webster","Cristopher Warren",
+    "Atticus Blake","Cruz Hull","Omari Chavez","Madisyn Osborn","Jackson Lutz","Jaslyn Solomon",
+    "Shirley French","Aaliyah Velasquez","Jordyn Barton","Garrett Armstrong","Alondra Miranda",
+    "Laney Chandler","Christina Curry","Ibrahim Hall","Armani Wagner","Marlee Hurst","Enzo Acosta",
+    "Jaydin Lowe","Santino Rasmussen","Savion Davenport","Hazel Baldwin","Monserrat Buckley","Thalia Austin",
+    "Annabelle Lloyd","Fernanda Bonilla","Cynthia Gay","Bruce Estrada","Marshall Cameron","Rodney Lawson",
+    "Jamarion Casey","Marley Mckenzie","Emmanuel Hartman","Rowan Jacobson","Aubrey Browning","Evelin Heath",
+    "Lance Elliott","Ivy Bond","Elaine Nunez","Brielle Herrera","Vaughn Petty","Nash Keller","Darion Case",
+    "Aleena Jenkins","David Elliott","Lamar Horton","Erik Cabrera","Jordon Nunez","Ace Harrison","Waylon"
+  ];
+
+  const guestList = document.getElementById('guestList');
+  const searchBox = document.getElementById('searchBox');
+
+  // Load saved check-ins
+  const saved = JSON.parse(localStorage.getItem('checkedGuests') || '{}');
+
+  // Populate the list
+  names.forEach(name => {
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+    label.textContent = name;
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    if (saved[name]) {
+      li.classList.add('checked');
+      checkbox.checked = true;
+    }
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        li.classList.add('checked');
+        saved[name] = true;
+      } else {
+        li.classList.remove('checked');
+        delete saved[name];
+      }
+      localStorage.setItem('checkedGuests', JSON.stringify(saved));
+    });
+    li.append(label, checkbox);
+    guestList.appendChild(li);
+  });
+
+  // Search function
+  searchBox.addEventListener('input', () => {
+    const term = searchBox.value.toLowerCase();
+    Array.from(guestList.children).forEach(li => {
+      const name = li.textContent.toLowerCase();
+      li.style.display = name.includes(term) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
